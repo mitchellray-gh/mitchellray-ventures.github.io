@@ -225,36 +225,6 @@
             padding: 0.2rem 0.55rem; border: 1px solid var(--border);
         }
 
-        /* PIPELINE (upcoming ventures) */
-        .pipeline-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.25rem;
-        }
-        .pipeline-card {
-            background: var(--surface); border: 1px solid var(--border);
-            padding: 1.75rem; transition: all 0.25s;
-        }
-        .pipeline-card:hover {
-            transform: translateY(-2px); box-shadow: 6px 6px 0 var(--border);
-        }
-        .pipeline-card .p-status {
-            display: inline-flex; align-items: center; gap: 0.35rem;
-            font-family: var(--label); font-size: 0.62rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.1em;
-            margin-bottom: 0.75rem; width: fit-content;
-            padding: 0.25rem 0.6rem;
-        }
-        .p-status.building { color: var(--accent); border: 1px solid var(--accent); }
-        .p-status.exploring { color: var(--text-dim); border: 1px solid var(--border); }
-        .p-status .v-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-        .pipeline-card h4 {
-            font-family: var(--display); font-size: 1.1rem; font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-        .pipeline-card p {
-            color: var(--text-dim); font-size: 0.85rem; line-height: 1.65;
-        }
-
         /* IN-FLIGHT PRODUCTS */
         .product-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -366,7 +336,6 @@
             .pillars-grid { grid-template-columns: 1fr; }
             .brand-feature { grid-template-columns: 1fr; }
             .consult-grid { grid-template-columns: 1fr; }
-            .pipeline-grid { grid-template-columns: 1fr; }
             .product-grid { grid-template-columns: 1fr; }
             footer { flex-direction: column; gap: 0.5rem; text-align: center; }
         }
@@ -481,28 +450,6 @@
                 <span class="v-tag">Recurring Revenue</span>
                 <span class="v-tag">Small Business</span>
                 <span class="v-tag">Hospitality</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Pipeline -->
-    <div style="margin-top:3rem;">
-        <div class="section-rule"><h2>Pipeline</h2></div>
-        <div class="pipeline-grid">
-            <div class="pipeline-card">
-                <div class="p-status building"><span class="v-dot"></span> Building</div>
-                <h4>Retail Vertical</h4>
-                <p>Adapting the Sidecar model for retail — subscription loyalty programs that give independent retailers predictable revenue and repeat customers.</p>
-            </div>
-            <div class="pipeline-card">
-                <div class="p-status building"><span class="v-dot"></span> Building</div>
-                <h4>Wellness Vertical</h4>
-                <p>Subscriptions for wellness businesses — studios, salons, and service providers that thrive on repeat visits but currently rely on one-off bookings.</p>
-            </div>
-            <div class="pipeline-card">
-                <div class="p-status exploring"><span class="v-dot"></span> Exploring</div>
-                <h4>Treasury Analytics</h4>
-                <p>Real-time dashboards for tracking LTV:CAC payback, retention curves, and unit economics across every Sidecar vertical.</p>
             </div>
         </div>
     </div>
