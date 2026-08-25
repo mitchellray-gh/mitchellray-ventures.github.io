@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 120" width="100%" height="100%">
+  <defs>
+    <!-- Appetizing Food & Bulk Gradient (Amber to Tomato Red) -->
+    <linearGradient id="crateGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" /> <!-- Tailwind Amber 500 -->
+      <stop offset="100%" stop-color="#ea580c" /> <!-- Tailwind Orange 600 -->
+    </linearGradient>
+
+    <!-- Soft shadow to make the utensils pop inside the crate -->
+    <filter id="innerShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.15" />
+    </filter>
+  </defs>
+
+  <!-- Logo Icon: The Culinary Crate -->
+  <g transform="translate(15, 10)">
+    
+    <!-- 1. The Inside Back of the Crate (Provides 3D depth) -->
+    <!-- Deep burnt orange to simulate the shadow inside the box -->
+    <rect x="15" y="35" width="60" height="30" rx="4" fill="#9a3412" />
+
+    <!-- 2. The Restaurant Utensils (Packed inside the crate) -->
+    <g filter="url(#innerShadow)" fill="#1e293b"> <!-- Dark Slate for premium contrast -->
+      
+      <!-- Fork (Angled left) -->
+      <g transform="translate(32, 60) rotate(-15)">
+        <!-- Tines -->
+        <rect x="-8" y="-55" width="4" height="16" rx="2" />
+        <rect x="-2" y="-55" width="4" height="16" rx="2" />
+        <rect x="4" y="-55" width="4" height="16" rx="2" />
+        <!-- Head Base -->
+        <rect x="-8" y="-43" width="16" height="8" rx="2" />
+        <!-- Neck -->
+        <rect x="-2" y="-36" width="4" height="6" />
+        <!-- Handle -->
+        <rect x="-3.5" y="-31" width="7" height="30" rx="3.5" />
+      </g>
+
+      <!-- Knife (Angled right) -->
+      <g transform="translate(58, 60) rotate(15)">
+        <!-- Blade (Curved steak/butter knife shape) -->
+        <path d="M -3 -30 L -3 -52 C -3 -58, 4 -58, 4 -46 L 4 -30 Z" />
+        <!-- Neck -->
+        <rect x="-2" y="-31" width="4" height="6" />
+        <!-- Handle -->
+        <rect x="-3.5" y="-26" width="7" height="26" rx="3.5" />
+      </g>
+
+    </g>
+
+    <!-- 3. The Front of the Crate -->
+    <rect x="15" y="48" width="60" height="42" rx="4" fill="url(#crateGrad)" />
+    
+    <!-- Top Lip / Rim of the Crate (Adds subtle structure) -->
+    <rect x="15" y="48" width="60" height="4" rx="2" fill="#ffffff" opacity="0.3" />
+
+    <!-- Shipping / Packaging Label -->
+    <rect x="48" y="62" width="18" height="14" rx="2" fill="#ffffff" />
+    <line x1="51" y1="67" x2="63" y2="67" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" />
+    <line x1="51" y1="71" x2="59" y2="71" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" />
+  </g>
+
+  <!-- Typography -->
+  <text x="115" y="66" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="42" fill="#0f172a" letter-spacing="-0.5">
+    <tspan font-weight="800">BULK</tspan><tspan font-weight="300">BOUGHT</tspan>
+  </text>
+
+  <!-- App Subtitle -->
+  <text x="118" y="90" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" fill="#64748b" font-weight="700" letter-spacing="3">
+    GROUP PURCHASING PLATFORM
+  </text>
+</svg>
