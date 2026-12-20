@@ -225,6 +225,18 @@
             padding: 0.2rem 0.55rem; border: 1px solid var(--border);
         }
 
+        .brand-visual.light { background: #fff; }
+        .brand-visual.light img { max-width: 340px; }
+        a.brand-visual { transition: all 0.25s; }
+        a.brand-visual:hover { transform: translateY(-2px); box-shadow: 6px 6px 0 var(--border); }
+        .brand-link {
+            display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content;
+            margin-top: 1.5rem; font-size: 0.78rem; font-weight: 600;
+            color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em;
+        }
+        .brand-link .arrow { transition: transform 0.2s; }
+        .brand-link:hover .arrow { transform: translateX(3px); }
+
         /* IN-FLIGHT PRODUCTS */
         .product-grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -422,15 +434,15 @@
 <section class="section-wrap" id="brands">
     <div class="section-rule"><h2>Brands</h2></div>
 
-    <!-- Replate Feature -->
+    <!-- Housekey Feature -->
     <div class="brand-feature">
-        <div class="brand-visual">
-            <img src="replate.png" alt="Replate by Sidecar">
-        </div>
+        <a class="brand-visual light" href="housekey.html">
+            <img src="housekey.svg" alt="Housekey">
+        </a>
         <div class="brand-copy">
             <div class="v-status"><span class="v-dot"></span> Active</div>
-            <h3>Replate by Sidecar</h3>
-            <p>Our hospitality case study. A subscription-powered platform that turns restaurant foot traffic into recurring weekly revenue — giving diners a reason to come back and operators a reason to plan ahead.</p>
+            <h3>Housekey</h3>
+            <p>Prepaid credit for neighborhood restaurants. Regulars pay $20 and get $25 to spend at the places they love, and the restaurant gets paid before they sit down. Owners pick the deal, guests buy it from a page or a QR code on the table, and staff scan to pay when they come back.</p>
             <div class="brand-stat">
                 <div class="stat-item">
                     <div class="stat-val">Hospitality</div>
@@ -441,16 +453,17 @@
                     <div class="stat-lbl">Model</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-val">Live</div>
-                    <div class="stat-lbl">Status</div>
+                    <div class="stat-val">10%</div>
+                    <div class="stat-lbl">Fee per credit sold</div>
                 </div>
             </div>
             <div class="brand-tags">
-                <span class="v-tag">Subscription</span>
-                <span class="v-tag">Recurring Revenue</span>
+                <span class="v-tag">Prepaid Credit</span>
+                <span class="v-tag">Cash Flow</span>
                 <span class="v-tag">Small Business</span>
                 <span class="v-tag">Hospitality</span>
             </div>
+            <a class="brand-link" href="housekey.html">Learn more <span class="arrow">&rarr;</span></a>
         </div>
     </div>
 

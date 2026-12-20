@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Housekey — Sidecar</title>
+    <meta name="description" content="Housekey: prepaid credit for neighborhood restaurants. Regulars pay $20 and get $25 to spend; the restaurant gets paid before they sit down.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap');
+        :root {
+            --bg: #0e0e10; --surface: #18181b; --surface-2: #1e1e22; --border: #27272a;
+            --text: #fafafa; --text-dim: #a1a1aa; --accent: #e8481c; --accent-light: #ff6b3d;
+            --green: #22c55e;
+            --font: 'Inter', system-ui, -apple-system, sans-serif;
+            --display: 'Fraunces', Georgia, serif;
+            --label: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font); background: var(--bg); color: var(--text);
+            line-height: 1.6; -webkit-font-smoothing: antialiased; min-height: 100vh;
+            display: flex; flex-direction: column; }
+        a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+        a:hover { color: var(--accent-light); }
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(14,14,16,0.85); backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border); padding: 0 2rem; }
+        nav .inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center;
+            justify-content: space-between; height: 60px; }
+        nav .logo { font-family: var(--display); font-weight: 700; font-size: 1.1rem;
+            color: var(--text); letter-spacing: -0.01em; }
+        nav .logo span { color: var(--accent); }
+        nav .back { color: var(--text-dim); font-size: 0.78rem; font-weight: 500;
+            text-transform: uppercase; letter-spacing: 0.05em; }
+        nav .back:hover { color: var(--text); }
+        .section-wrap { padding: 3rem 2rem; max-width: 1000px; margin: 0 auto; width: 100%; }
+        .section-rule { border-top: 2px solid var(--text); padding-top: 0.75rem; margin-bottom: 2rem; }
+        .section-rule h2 { font-family: var(--label); font-size: 0.72rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.12em; color: var(--text); }
+        .hero { padding: 8rem 2rem 3rem; max-width: 1000px; margin: 0 auto; width: 100%; }
+        .hero-logo { background: #fff; border: 1px solid var(--border); padding: 2rem 2.5rem;
+            margin-bottom: 2rem; display: flex; align-items: center; min-height: 130px; }
+        .hero-logo img { max-width: 420px; width: 100%; height: auto; }
+        .hero-status { display: inline-flex; align-items: center; gap: 0.35rem;
+            font-family: var(--label); font-size: 0.62rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;
+            padding: 0.25rem 0.6rem; color: var(--accent); border: 1px solid var(--accent); }
+        .hero-status .dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor;
+            animation: pulse 2s infinite; }
+        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+        .hero h1 { font-family: var(--display); font-size: clamp(2.2rem, 5vw, 3.4rem);
+            font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1rem; }
+        .hero h1 em { font-style: italic; color: var(--accent); }
+        .hero p { font-size: 1.1rem; color: var(--text-dim); max-width: 640px; line-height: 1.7; }
+        .meta-strip { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem;
+            padding-top: 1.5rem; border-top: 1px solid var(--border); }
+        .meta-item .meta-val { font-family: var(--display); font-size: 1.15rem; font-weight: 600; }
+        .meta-item .meta-lbl { font-size: 0.72rem; color: var(--text-dim); margin-top: 0.15rem;
+            text-transform: uppercase; letter-spacing: 0.06em; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.25rem; }
+        .feature-card { background: var(--surface); border: 1px solid var(--border); padding: 1.75rem; }
+        .feature-card .fi { font-size: 1.2rem; margin-bottom: 0.75rem; color: var(--accent); }
+        .feature-card h3 { font-family: var(--display); font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .feature-card p { color: var(--text-dim); font-size: 0.85rem; line-height: 1.65; }
+        .list-clean { list-style: none; display: grid; gap: 0.85rem; }
+        .list-clean li { display: flex; gap: 0.75rem; color: var(--text-dim);
+            font-size: 0.92rem; line-height: 1.6; }
+        .list-clean li::before { content: '\25B8'; color: var(--accent); font-size: 0.9rem; flex-shrink: 0; }
+        .list-clean li strong { color: var(--text); font-weight: 600; }
+        .code-block { background: var(--surface); border: 1px solid var(--border);
+            padding: 1.5rem; font-family: 'SF Mono', Menlo, Consolas, monospace;
+            font-size: 0.82rem; color: var(--text-dim); overflow-x: auto; line-height: 1.8; }
+        .code-block .cmt { color: #52525b; }
+        .code-block .cmd { color: var(--accent-light); }
+        .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem;
+            font-size: 0.85rem; font-weight: 600; border: 1.5px solid var(--accent); color: var(--accent);
+            transition: all 0.2s; }
+        .btn:hover { background: var(--accent); color: var(--bg); }
+        .btn.solid { background: var(--accent); color: var(--bg); }
+        .btn.solid:hover { background: var(--accent-light); border-color: var(--accent-light); color: var(--bg); }
+        .note { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+            padding: 1.25rem 1.5rem; color: var(--text-dim); font-size: 0.88rem; line-height: 1.7; }
+        footer { margin-top: auto; border-top: 1px solid var(--border); padding: 1.5rem 2rem;
+            display: flex; justify-content: space-between; align-items: center; color: var(--text-dim);
+            font-size: 0.72rem; max-width: 1000px; margin-left: auto; margin-right: auto; width: 100%; }
+        footer a { color: var(--text-dim); } footer a:hover { color: var(--text); }
+        @media (max-width: 768px) { .meta-strip { gap: 1.25rem; } footer { flex-direction: column; gap: 0.5rem; text-align: center; } }
+            .step-num { font-family: var(--label); font-size: 0.68rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.75rem; }
+        .price-row { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-end; margin-bottom: 1.5rem; }
+        .price-big { font-family: var(--display); font-size: 3.2rem; font-weight: 600; line-height: 1; }
+        .price-sub { color: var(--text-dim); font-size: 0.9rem; max-width: 420px; line-height: 1.6; }
+        .fine { color: #71717a; font-size: 0.75rem; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="inner">
+        <a href="index.html" class="logo">Sidecar<span>&nbsp;&#9632;</span></a>
+        <a href="index.html#brands" class="back">&larr; All Products</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-logo"><img src="housekey.svg" alt="Housekey"></div>
+    <div class="hero-status"><span class="dot"></span> Active &middot; Live app</div>
+    <h1>Get paid<br><em>before they sit down.</em></h1>
+    <p>Housekey lets neighborhood restaurants sell prepaid credit to their regulars. Guests pay $20 and get $25 to spend at your place. The restaurant gets the money now, not after the meal.</p>
+    <div class="meta-strip">
+        <div class="meta-item"><div class="meta-val">Next.js</div><div class="meta-lbl">App</div></div>
+        <div class="meta-item"><div class="meta-val">Supabase</div><div class="meta-lbl">Database &amp; Auth</div></div>
+        <div class="meta-item"><div class="meta-val">Stripe Connect</div><div class="meta-lbl">Payments</div></div>
+        <div class="meta-item"><div class="meta-val">Hospitality</div><div class="meta-lbl">Vertical</div></div>
+    </div>
+</section>
+
+<section class="section-wrap">
+    <div class="section-rule"><h2>How It Works</h2></div>
+    <div class="feature-grid">
+        <div class="feature-card"><div class="step-num">Step 01</div><h3>Pick your deal</h3><p>For example: pay $20, get $25 to spend. The owner chooses the numbers.</p></div>
+        <div class="feature-card"><div class="step-num">Step 02</div><h3>Guests buy it</h3><p>From the restaurant's page or a QR code on the table. The money goes to the restaurant's account right away.</p></div>
+        <div class="feature-card"><div class="step-num">Step 03</div><h3>Scan to pay</h3><p>When guests come back, staff scan their code at the register and the meal comes off their balance.</p></div>
+    </div>
+</section>
+
+<section class="section-wrap">
+    <div class="section-rule"><h2>What It Costs</h2></div>
+    <div class="price-row">
+        <div class="price-big">10%</div>
+        <div class="price-sub">of each credit sold, card fees included. Sell a $20 credit and the restaurant gets $18.00. When the guest spends their $25, the restaurant only pays for the food.</div>
+    </div>
+    <ul class="list-clean">
+        <li><strong>No monthly fee</strong> &mdash; no setup fee and no contract either.</li>
+        <li><strong>Guests never lose what they paid</strong> &mdash; only the extra $5 expires, so they come back sooner.</li>
+        <li><strong>No money-losing deals</strong> &mdash; Housekey checks every deal before it goes live.</li>
+    </ul>
+</section>
+
+<section class="section-wrap">
+    <div class="section-rule"><h2>Why It Matters</h2></div>
+    <ul class="list-clean">
+        <li><strong>Cash up front</strong> &mdash; restaurants get paid when the credit is sold, before the guest orders a thing.</li>
+        <li><strong>Regulars, not coupon hunters</strong> &mdash; the bonus rewards people who already love the place, instead of discounting to strangers.</li>
+        <li><strong>A reason to come back</strong> &mdash; a balance waiting at your favorite spot turns one visit into the next.</li>
+        <li><strong>Built for the counter</strong> &mdash; a QR code on the table to buy, one scan at the register to pay.</li>
+    </ul>
+</section>
+
+<section class="section-wrap">
+    <div class="section-rule"><h2>Under the Hood</h2></div>
+    <div class="feature-grid">
+        <div class="feature-card"><div class="fi">&#9889;</div><h3>Direct payouts</h3><p>Restaurants onboard with Stripe Connect, and each credit sale pays them directly with the platform fee taken out.</p></div>
+        <div class="feature-card"><div class="fi">&#9881;</div><h3>Signed QR redemption</h3><p>Short-lived, signed QR codes and atomic redemption, so the same balance can't be spent twice.</p></div>
+        <div class="feature-card"><div class="fi">&#9878;</div><h3>Credit ledger</h3><p>Balances tracked across every credit pack a guest buys, with paid value kept apart from bonus value.</p></div>
+        <div class="feature-card"><div class="fi">&#128202;</div><h3>Owner dashboard</h3><p>Stats, deals and a built-in scanner for staff, plus a profit calculator to test a deal before publishing it.</p></div>
+    </div>
+</section>
+
+<section class="section-wrap">
+    <div class="section-rule"><h2>Explore</h2></div>
+    <div class="cta-row">
+        <a href="https://tiered-table.vercel.app/pitch" class="btn solid" target="_blank" rel="noopener">See it live &rarr;</a>
+        <a href="https://tiered-table.vercel.app/calculator" class="btn" target="_blank" rel="noopener">Profit calculator</a>
+    </div>
+    <p class="fine">Examples are illustrations, not a promise of earnings.</p>
+</section>
+
+<footer>
+    <span>&copy; Sidecar. All rights reserved.</span>
+    <a href="index.html">&larr; Back to Sidecar</a>
+</footer>
+</body>
+</html>
