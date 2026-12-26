@@ -4,591 +4,684 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sidecar — Subscription Products for Small Business</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap');
+        /* ------------------------------------------------------------
+           Sidecar, styled after a 1970s corporate annual report:
+           cream stock, black ink, one navy, one orange, Swiss grid,
+           heavy rules, numbered sections and tabular figures.
+           ------------------------------------------------------------ */
         :root {
-            --bg: #0e0e10;
-            --surface: #18181b;
-            --surface-2: #1e1e22;
-            --border: #27272a;
-            --text: #fafafa;
-            --text-dim: #a1a1aa;
-            --accent: #e8481c;
-            --accent-light: #ff6b3d;
-            --green: #22c55e;
-            --amber: #f59e0b;
-            --font: 'Inter', system-ui, -apple-system, sans-serif;
-            --display: 'Fraunces', Georgia, 'Times New Roman', serif;
-            --label: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --paper: #f3ede1;
+            --paper-2: #ebe3d3;
+            --plate: #fbf8f2;
+            --ink: #1c1a17;
+            --ink-2: #4b463d;
+            --ink-3: #6f685b;
+            --hair: #cfc5b1;
+            --navy: #1d3557;
+            --navy-2: #274670;
+            --orange: #c94b18;
+            --mustard: #d6a021;
+            --brown: #6e3b1e;
+            --grot: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --serif: 'Source Serif 4', 'Times New Roman', Times, serif;
+            --mono: 'IBM Plex Mono', 'Courier New', Courier, monospace;
+            --wrap: 1120px;
+            --gut: clamp(1.25rem, 4vw, 2.5rem);
         }
 
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
+        html { scroll-behavior: smooth; scroll-padding-top: 72px; }
         body {
-            font-family: var(--font);
-            background: var(--bg);
-            color: var(--text);
+            font-family: var(--serif);
+            background: var(--paper);
+            color: var(--ink);
             line-height: 1.6;
+            font-size: 17px;
             -webkit-font-smoothing: antialiased;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+            text-rendering: optimizeLegibility;
+        }
+        img { display: block; max-width: 100%; height: auto; }
+        a { color: inherit; }
+        :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+        .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gut); }
+
+        /* The four-colour stripe on the cover and the back page */
+        .stripes { display: grid; grid-template-rows: repeat(4, 6px); gap: 4px; }
+        .stripes span:nth-child(1) { background: var(--brown); }
+        .stripes span:nth-child(2) { background: var(--orange); }
+        .stripes span:nth-child(3) { background: var(--mustard); }
+        .stripes span:nth-child(4) { background: var(--navy-2); }
+
+        .kicker {
+            font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
+            text-transform: uppercase; letter-spacing: 0.14em;
         }
 
-        a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
-        a:hover { color: var(--accent-light); }
-
-        /* NAV */
-        nav {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-            background: rgba(14,14,16,0.85);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
-            padding: 0 2rem;
+        /* ---------- MASTHEAD ---------- */
+        .masthead {
+            position: sticky; top: 0; z-index: 50;
+            background: var(--paper);
+            border-bottom: 3px solid var(--ink);
         }
-        nav .inner {
-            max-width: 1100px; margin: 0 auto;
+        .masthead .inner {
             display: flex; align-items: center; justify-content: space-between;
-            height: 60px;
+            height: 58px; gap: 1rem;
         }
-        nav .logo {
-            display: flex; align-items: center; gap: 0.6rem;
-            font-family: var(--display); font-weight: 700; font-size: 1.1rem;
-            color: var(--text); letter-spacing: -0.01em;
-        }
-        nav .logo img { height: 28px; width: auto; border-radius: 2px; }
-        nav .logo span { color: var(--accent); }
-        nav ul { list-style: none; display: flex; gap: 1.5rem; align-items: center; }
-        nav ul li a {
-            color: var(--text-dim); font-size: 0.78rem; font-weight: 500;
-            transition: color 0.2s; text-transform: uppercase; letter-spacing: 0.05em;
-        }
-        nav ul li a:hover { color: var(--text); }
-
-        /* SECTION UTILITY */
-        .section-wrap { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; width: 100%; }
-        .section-rule { border-top: 2px solid var(--text); padding-top: 0.75rem; margin-bottom: 2.5rem; }
-        .section-rule h2 {
-            font-family: var(--label); font-size: 0.72rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.12em; color: var(--text);
-        }
-
-        /* HERO */
-        .hero {
-            min-height: 85vh; display: flex; align-items: center;
-            padding: 8rem 2rem 4rem; max-width: 1100px; margin: 0 auto; width: 100%;
-        }
-        .hero-inner {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; width: 100%;
-        }
-        .hero-content { max-width: 740px; }
-        .hero-logo-mark {
-            display: flex; align-items: center; justify-content: center;
-            background: var(--surface); border: 1px solid var(--border);
-            padding: 2.5rem; min-height: 300px;
-        }
-        .hero-logo-mark img {
-            max-width: 100%; height: auto; border-radius: 4px;
-        }
-        .hero-eyebrow {
-            font-family: var(--label); font-size: 0.68rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent);
-            margin-bottom: 1.25rem;
-            display: flex; align-items: center; gap: 0.6rem;
-        }
-        .hero-eyebrow::before {
-            content: ''; display: block; width: 32px; height: 2px; background: var(--accent);
-        }
-        .hero h1 {
-            font-family: var(--display); font-size: clamp(2.6rem, 6vw, 4.2rem);
-            font-weight: 600; line-height: 1.02; letter-spacing: -0.03em;
-            margin-bottom: 1.25rem;
-        }
-        .hero h1 em {
-            font-style: italic; color: var(--accent);
-            -webkit-text-fill-color: var(--accent);
-        }
-        .hero p {
-            font-size: 1.1rem; color: var(--text-dim); max-width: 580px;
-            line-height: 1.7; margin-bottom: 2rem;
-        }
-        .hero-badges { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-        .hero-badge {
+        .wordmark {
+            font-family: var(--grot); font-weight: 850; font-stretch: 112%;
+            font-size: 1.25rem; letter-spacing: -0.01em; text-decoration: none;
             display: inline-flex; align-items: center; gap: 0.5rem;
-            border: 1px solid var(--border); padding: 0.45rem 1rem;
-            font-size: 0.72rem; color: var(--text-dim); font-weight: 500;
-            letter-spacing: 0.04em; text-transform: uppercase;
         }
-        .hero-badge .dot {
-            width: 6px; height: 6px; border-radius: 50%; background: var(--green);
-            animation: pulse 2s infinite;
+        .wordmark i { display: inline-block; width: 0.62em; height: 0.62em; background: var(--orange); }
+        .masthead ol { list-style: none; display: flex; gap: 1.6rem; }
+        .masthead ol a {
+            font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase;
+            letter-spacing: 0.1em; text-decoration: none; color: var(--ink-2);
+            display: inline-flex; gap: 0.45rem; padding: 0.25rem 0;
+            border-bottom: 2px solid transparent;
         }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
-        }
+        .masthead ol a b { color: var(--orange); font-weight: 600; }
+        .masthead ol a:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
-        /* THESIS */
-        .thesis-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+        /* ---------- COVER ---------- */
+        .cover { background: var(--navy); color: var(--paper); }
+        .cover .wrap { padding-top: clamp(3rem, 8vw, 6rem); padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+        .cover-grid {
+            display: grid; grid-template-columns: 7fr 5fr; gap: clamp(2rem, 5vw, 4rem);
+            align-items: end;
         }
-        .thesis-card {
-            background: var(--surface); border: 1px solid var(--border);
-            padding: 2rem; position: relative;
+        .cover .kicker { color: var(--mustard); display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .cover .kicker::before { content: ''; width: 40px; height: 3px; background: var(--mustard); }
+        .cover h1 {
+            font-family: var(--grot); font-weight: 900; font-stretch: 118%;
+            font-size: clamp(2.6rem, 7.2vw, 5.4rem); line-height: 0.94;
+            letter-spacing: -0.035em; margin-bottom: 1.75rem;
         }
-        .thesis-card .thesis-num {
-            font-family: var(--display); font-size: 2.4rem; font-weight: 600;
-            color: var(--accent); opacity: 0.3; position: absolute; top: 1.25rem; right: 1.5rem;
-            line-height: 1;
+        .cover h1 em { font-style: normal; color: #f07a3f; }
+        .cover p.lede {
+            font-size: clamp(1.05rem, 1.6vw, 1.22rem); line-height: 1.6; max-width: 34em;
+            color: #e2e5ea; margin-bottom: 2rem;
         }
-        .thesis-card h3 {
-            font-family: var(--display); font-size: 1.2rem; font-weight: 600;
-            margin-bottom: 0.75rem; letter-spacing: -0.01em; max-width: 80%;
-        }
-        .thesis-card p {
-            color: var(--text-dim); font-size: 0.88rem; line-height: 1.7;
-        }
-
-        /* PILLARS */
-        .pillars-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
-        }
-        .pillar {
-            border: 1px solid var(--border); padding: 2rem;
-            margin: -0.5px; position: relative;
-            transition: background 0.2s;
-        }
-        .pillar:hover { background: var(--surface); }
-        .pillar .pillar-num {
-            font-family: var(--display); font-size: 0.72rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent);
-            margin-bottom: 1rem;
-        }
-        .pillar h3 {
-            font-family: var(--display); font-size: 1.15rem; font-weight: 600;
-            margin-bottom: 0.6rem; letter-spacing: -0.01em;
-        }
-        .pillar p {
-            color: var(--text-dim); font-size: 0.85rem; line-height: 1.65;
-        }
-
-        /* VENTURES / BRANDS */
-        .brand-feature {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
-            margin-bottom: 2rem;
-        }
-        .brand-visual {
-            background: var(--surface); border: 1px solid var(--border);
-            display: flex; align-items: center; justify-content: center;
-            padding: 3rem; min-height: 320px;
-        }
-        .brand-visual img {
-            max-width: 240px; width: 100%; height: auto;
-        }
-        .brand-copy {
-            display: flex; flex-direction: column; justify-content: center;
-            padding: 1rem 0;
-        }
-        .brand-copy .v-status {
-            display: inline-flex; align-items: center; gap: 0.35rem;
-            font-family: var(--label); font-size: 0.62rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.1em;
-            margin-bottom: 1rem; width: fit-content;
-            padding: 0.25rem 0.6rem; color: var(--green); border: 1px solid var(--green);
-        }
-        .brand-copy .v-status .v-dot {
-            width: 5px; height: 5px; border-radius: 50%; background: currentColor;
-        }
-        .brand-copy h3 {
-            font-family: var(--display); font-size: 1.6rem; font-weight: 600;
-            margin-bottom: 0.75rem; letter-spacing: -0.01em;
-        }
-        .brand-copy p {
-            color: var(--text-dim); font-size: 0.9rem; line-height: 1.7;
-            margin-bottom: 1rem;
-        }
-        .brand-copy .brand-stat {
-            display: flex; gap: 2rem; margin-top: 0.5rem;
-        }
-        .brand-copy .brand-stat .stat-item .stat-val {
-            font-family: var(--display); font-size: 1.3rem; font-weight: 600;
-            color: var(--text);
-        }
-        .brand-copy .brand-stat .stat-item .stat-lbl {
-            font-size: 0.72rem; color: var(--text-dim); margin-top: 0.15rem;
-        }
-        .brand-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
-        .brand-tags .v-tag {
-            font-size: 0.66rem; font-weight: 600; text-transform: uppercase;
-            letter-spacing: 0.04em; color: var(--text-dim);
-            padding: 0.2rem 0.55rem; border: 1px solid var(--border);
-        }
-
-        .brand-visual.light { background: #fff; }
-        .brand-visual.light img { max-width: 340px; }
-        a.brand-visual { transition: all 0.25s; }
-        a.brand-visual:hover { transform: translateY(-2px); box-shadow: 6px 6px 0 var(--border); }
-        .brand-link {
-            display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content;
-            margin-top: 1.5rem; font-size: 0.78rem; font-weight: 600;
-            color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em;
-        }
-        .brand-link .arrow { transition: transform 0.2s; }
-        .brand-link:hover .arrow { transform: translateX(3px); }
-
-        /* IN-FLIGHT PRODUCTS */
-        .product-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.25rem;
-        }
-        .product-card {
-            background: var(--surface); border: 1px solid var(--border);
-            padding: 1.75rem; transition: all 0.25s; display: flex; flex-direction: column;
-            color: var(--text);
-        }
-        .product-card:hover {
-            transform: translateY(-2px); box-shadow: 6px 6px 0 var(--border);
-        }
-        .product-logo {
-            background: #fff; border: 1px solid var(--border);
-            padding: 1rem 1.25rem; margin-bottom: 1.25rem;
-            display: flex; align-items: center; justify-content: center; min-height: 84px;
-        }
-        .product-logo img { max-width: 100%; height: 52px; width: auto; }
-        .product-card h4 {
-            font-family: var(--display); font-size: 1.15rem; font-weight: 600;
-            margin: 0.5rem 0; letter-spacing: -0.01em;
-        }
-        .product-card p {
-            color: var(--text-dim); font-size: 0.85rem; line-height: 1.65; flex: 1;
-        }
-        .product-link {
-            display: inline-flex; align-items: center; gap: 0.4rem;
-            margin-top: 1rem; font-size: 0.78rem; font-weight: 600;
-            color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em;
-        }
-        .product-link .arrow { transition: transform 0.2s; }
-        .product-card:hover .product-link .arrow { transform: translateX(3px); }
-
-        /* CONSULTING */
-        .consult-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
-        }
-        .consult-card {
-            background: var(--surface); border: 1px solid var(--border);
-            padding: 2rem; transition: all 0.2s;
-        }
-        .consult-card:hover {
-            transform: translateY(-2px); box-shadow: 6px 6px 0 var(--border);
-        }
-        .consult-card .consult-icon {
-            width: 40px; height: 40px; border: 1px solid var(--border);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.1rem; margin-bottom: 1rem; color: var(--accent);
-        }
-        .consult-card h4 {
-            font-family: var(--display); font-size: 1.1rem; font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-        .consult-card p {
-            color: var(--text-dim); font-size: 0.85rem; line-height: 1.65;
-        }
-        .consult-card .consult-link {
-            display: inline-flex; align-items: center; gap: 0.4rem;
-            margin-top: 1rem; font-size: 0.78rem; font-weight: 600;
-            color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em;
-        }
-        .consult-card .consult-link .arrow { transition: transform 0.2s; }
-        .consult-card:hover .consult-link .arrow { transform: translateX(3px); }
-        .consult-card:hover .consult-link { color: var(--text); }
-
-        /* CONTACT */
-        .contact-strip {
-            text-align: center; padding: 5rem 2rem 6rem;
-            max-width: 1100px; margin: 0 auto; width: 100%;
-        }
-        .contact-card {
-            background: var(--text); border: none;
-            padding: 3.5rem; max-width: 640px; margin: 0 auto;
-        }
-        .contact-card .cta-line {
-            font-family: var(--display); font-size: 1.3rem; color: var(--bg);
-            margin-bottom: 2rem; line-height: 1.4; font-style: italic;
-        }
-        .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-        .contact-link {
+        .cover-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .cover-badge {
+            font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase;
+            letter-spacing: 0.1em; padding: 0.45rem 0.8rem;
+            border: 1px solid rgba(243,237,225,0.5); color: var(--paper);
             display: inline-flex; align-items: center; gap: 0.5rem;
-            background: transparent; border: 1.5px solid rgba(14,14,16,0.3);
-            padding: 0.75rem 1.5rem; font-size: 0.85rem;
-            font-weight: 600; color: var(--bg); transition: all 0.2s;
         }
-        .contact-link:hover {
-            background: var(--bg); border-color: var(--bg); color: var(--text);
-            transform: translateY(-2px);
+        .cover-badge .dot { width: 7px; height: 7px; background: var(--mustard); border-radius: 50%; }
+
+        .plate { background: var(--plate); border: 1px solid var(--ink); display: block; }
+        .cover .plate { border-color: var(--paper); padding: 10px; background: var(--paper); }
+        .cover .plate img { width: 100%; }
+        figure figcaption {
+            font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em;
+            text-transform: uppercase; margin-top: 0.6rem; display: flex; gap: 0.75rem;
+        }
+        .cover figcaption { color: #c9cfd9; }
+        figcaption b { font-weight: 600; }
+        .cover .stripes { margin-top: clamp(2.5rem, 6vw, 4rem); }
+
+        /* ---------- CONTENTS ---------- */
+        .contents { border-bottom: 1px solid var(--ink); }
+        .contents .wrap {
+            display: grid; grid-template-columns: 3fr 9fr; gap: 2rem;
+            padding-top: 2.5rem; padding-bottom: 2.5rem;
+        }
+        .contents h2 {
+            font-family: var(--grot); font-weight: 800;
+            font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.06em;
+        }
+        .contents ol { list-style: none; columns: 2; column-gap: 3rem; }
+        .contents li { break-inside: avoid; }
+        .contents a {
+            display: flex; align-items: baseline; gap: 0.6rem; text-decoration: none;
+            padding: 0.45rem 0; border-top: 1px solid var(--hair);
+            font-family: var(--grot); font-weight: 500; font-size: 0.98rem;
+        }
+        .contents a .n { font-family: var(--mono); font-size: 0.75rem; color: var(--orange); font-weight: 600; }
+        .contents a .lead { flex: 1; border-bottom: 1px dotted var(--ink-3); transform: translateY(-0.3em); }
+        .contents a .p { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); }
+        .contents a:hover .t { text-decoration: underline; text-underline-offset: 3px; }
+
+        /* ---------- SECTIONS ---------- */
+        .section { padding: clamp(3rem, 7vw, 5.5rem) 0; border-bottom: 1px solid var(--ink); }
+        .section.tint { background: var(--paper-2); }
+        .runhead {
+            display: grid; grid-template-columns: 3fr 9fr; gap: 2rem; align-items: end;
+            border-top: 6px solid var(--ink); padding-top: 0.9rem; margin-bottom: clamp(2rem, 5vw, 3.25rem);
+        }
+        .runhead .num {
+            font-family: var(--grot); font-weight: 900; font-stretch: 125%;
+            font-size: clamp(3rem, 7vw, 4.75rem); line-height: 0.8; color: var(--orange);
+            letter-spacing: -0.04em;
+        }
+        .runhead h2 {
+            font-family: var(--grot); font-weight: 800; font-stretch: 105%;
+            font-size: clamp(1.6rem, 3.4vw, 2.5rem); line-height: 1.02; letter-spacing: -0.02em;
+        }
+        .body-grid { display: grid; grid-template-columns: 3fr 9fr; gap: 2rem; }
+
+        /* Thesis: two essay columns */
+        .essays { display: grid; grid-template-columns: 1fr 1fr; }
+        .essay { padding: 0 2rem 0 0; }
+        .essay + .essay { padding: 0 0 0 2rem; border-left: 1px solid var(--ink); }
+        .essay .enum { font-family: var(--mono); font-size: 0.75rem; color: var(--orange); font-weight: 600; letter-spacing: 0.1em; }
+        .essay h3 {
+            font-family: var(--grot); font-weight: 800; font-size: 1.35rem; line-height: 1.15;
+            letter-spacing: -0.01em; margin: 0.4rem 0 1rem;
+        }
+        .essay p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+        .essay p::first-letter {
+            font-family: var(--grot); font-weight: 900; float: left; font-size: 3.4em;
+            line-height: 0.82; padding: 0.06em 0.12em 0 0; color: var(--navy);
         }
 
-        /* FOOTER */
-        footer {
-            margin-top: auto; border-top: 1px solid var(--border);
-            padding: 1.5rem 2rem; display: flex; justify-content: space-between;
-            align-items: center; color: var(--text-dim); font-size: 0.72rem;
-            max-width: 1100px; margin-left: auto; margin-right: auto; width: 100%;
+        /* Pillars and targets: three ruled columns */
+        .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+        .col { padding: 1.5rem 1.75rem 0.5rem 0; display: flex; flex-direction: column; }
+        .col + .col { padding-left: 1.75rem; border-left: 1px solid var(--ink); }
+        .col .label { color: var(--orange); font-weight: 600; }
+        .col h3 {
+            font-family: var(--grot); font-weight: 800; font-size: 1.2rem; line-height: 1.15;
+            margin: 0.5rem 0 0.75rem; letter-spacing: -0.01em;
         }
-        footer a { color: var(--text-dim); }
-        footer a:hover { color: var(--text); }
+        .col p { font-size: 0.98rem; color: var(--ink-2); }
+        .col.fig h3 {
+            font-weight: 900; font-stretch: 112%; color: var(--navy);
+            font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.02; letter-spacing: -0.03em;
+            margin-bottom: 1.25rem;
+        }
+        .chart { margin: 0 0 1.25rem; }
+        .chart svg { width: 100%; height: auto; display: block; }
+        .chart text { font-family: 'IBM Plex Mono', monospace; font-size: 11px; fill: #4b463d; letter-spacing: 0.06em; }
 
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
-            nav ul { display: none; }
-            .hero { min-height: auto; padding-top: 6rem; }
-            .hero-inner { grid-template-columns: 1fr; }
-            .hero-logo-mark { min-height: 200px; }
-            .thesis-grid { grid-template-columns: 1fr; }
-            .pillars-grid { grid-template-columns: 1fr; }
-            .brand-feature { grid-template-columns: 1fr; }
-            .consult-grid { grid-template-columns: 1fr; }
-            .product-grid { grid-template-columns: 1fr; }
-            footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+        /* Brands: Housekey feature */
+        .feature { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(1.75rem, 4vw, 3.5rem); align-items: start; }
+        .feature .plate {
+            display: flex; align-items: center; justify-content: center; padding: clamp(2rem, 5vw, 3.5rem);
+            background: #fff; aspect-ratio: 4 / 3; transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .feature .plate:hover { box-shadow: 8px 8px 0 var(--ink); transform: translate(-2px, -2px); }
+        .feature .plate img { width: 100%; max-width: 340px; }
+        .feature figcaption { color: var(--ink-3); }
+        .status {
+            font-family: var(--mono); font-size: 0.66rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.12em; display: inline-flex; align-items: center; gap: 0.45rem;
+            padding: 0.22rem 0.55rem; border: 1px solid currentColor;
+        }
+        .status::before { content: ''; width: 6px; height: 6px; background: currentColor; }
+        .status.active { color: #2f6b3a; }
+        .status.building { color: var(--orange); }
+        .feature h3 {
+            font-family: var(--grot); font-weight: 900; font-stretch: 110%;
+            font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.03em; line-height: 1;
+            margin: 0.9rem 0 1rem;
+        }
+        .feature .copy > p { font-size: 1.06rem; line-height: 1.65; margin-bottom: 1.5rem; }
+
+        .highlights { border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); }
+        .highlights .cap { padding: 0.5rem 0; border-bottom: 1px solid var(--ink); color: var(--ink-2); }
+        .highlights dl > div {
+            display: flex; align-items: baseline; gap: 0.6rem; padding: 0.55rem 0;
+            border-bottom: 1px solid var(--hair);
+        }
+        .highlights dl > div:last-child { border-bottom: 0; }
+        .highlights dt { font-family: var(--grot); font-weight: 500; font-size: 0.95rem; color: var(--ink-2); }
+        .highlights .lead { flex: 1; border-bottom: 1px dotted var(--ink-3); transform: translateY(-0.3em); }
+        .highlights dd { font-family: var(--mono); font-weight: 600; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+        .tags { margin-top: 1rem; font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); }
+        .tags span + span::before { content: ' / '; color: var(--hair); }
+
+        /* Buttons */
+        .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            font-family: var(--mono); font-size: 0.74rem; font-weight: 600; text-transform: uppercase;
+            letter-spacing: 0.09em; text-decoration: none; padding: 0.6rem 0.95rem;
+            border: 1.5px solid var(--ink); transition: background 0.15s, color 0.15s, border-color 0.15s;
+            white-space: nowrap;
+        }
+        .btn.solid { background: var(--ink); color: var(--paper); }
+        .btn.solid:hover { background: var(--orange); border-color: var(--orange); }
+        .btn.interest { background: transparent; color: var(--ink); }
+        .btn.interest:hover { background: var(--mustard); border-color: var(--ink); }
+        .btn .arrow { transition: transform 0.2s; display: inline-block; }
+        .btn:hover .arrow { transform: translateX(3px); }
+
+        /* In-flight products: a ruled schedule */
+        .subhead {
+            border-top: 3px solid var(--ink); padding-top: 0.7rem; margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+            padding-bottom: 0.7rem; border-bottom: 1px solid var(--ink);
+        }
+        .subhead h3 {
+            font-family: var(--grot); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.01em;
+            display: flex; gap: 0.9rem; align-items: baseline;
+        }
+        .subhead h3 .n { font-family: var(--mono); font-size: 0.8rem; color: var(--orange); font-weight: 600; }
+        .row {
+            display: grid; grid-template-columns: 150px 1fr 2.2fr auto; gap: 1.5rem; align-items: center;
+            padding: 1.15rem 0; border-bottom: 1px solid var(--hair);
+        }
+        .row:last-child { border-bottom: 1px solid var(--ink); }
+        .row .logo { background: #fff; border: 1px solid var(--ink); height: 64px; display: flex; align-items: center; justify-content: center; padding: 0.5rem 0.75rem; }
+        .row .logo:hover { box-shadow: 4px 4px 0 var(--ink); }
+        .row .logo img { max-height: 44px; width: auto; }
+        .row h4 { font-family: var(--grot); font-weight: 800; font-size: 1.12rem; letter-spacing: -0.01em; margin-top: 0.45rem; }
+        .row h4 a { text-decoration: none; }
+        .row h4 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+        .row p { font-size: 0.95rem; color: var(--ink-2); line-height: 1.55; }
+        .row .actions { flex-direction: column; margin-top: 0; gap: 0.45rem; }
+        .row .btn { font-size: 0.68rem; padding: 0.5rem 0.75rem; }
+
+        /* Consulting */
+        .lead-para { font-size: clamp(1.12rem, 2vw, 1.35rem); line-height: 1.55; max-width: 36em; margin-bottom: 2.5rem; }
+        .services { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); }
+        .service { padding: 1.5rem 2rem 1.5rem 0; border-bottom: 1px solid var(--hair); }
+        .service:nth-child(even) { padding-left: 2rem; padding-right: 0; border-left: 1px solid var(--ink); }
+        .service .mark { color: var(--orange); font-size: 0.9rem; }
+        .service h4 { font-family: var(--grot); font-weight: 800; font-size: 1.15rem; margin: 0.35rem 0 0.5rem; letter-spacing: -0.01em; }
+        .service p { font-size: 0.98rem; color: var(--ink-2); }
+        .service a {
+            display: inline-flex; gap: 0.4rem; margin-top: 0.9rem; font-family: var(--mono); font-size: 0.72rem;
+            font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none;
+            border-bottom: 1px solid var(--ink); padding-bottom: 2px;
+        }
+        .service a:hover { color: var(--orange); border-color: var(--orange); }
+
+        /* Contact */
+        .contact-box {
+            border: 4px double var(--ink); padding: clamp(2rem, 5vw, 3.25rem);
+            display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
+            background: var(--plate);
+        }
+        .contact-box .cta-line { font-style: italic; font-size: clamp(1.35rem, 2.6vw, 1.9rem); line-height: 1.25; }
+        .contact-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .contact-links a {
+            font-family: var(--mono); font-size: 0.8rem; font-weight: 600; text-decoration: none;
+            border: 1.5px solid var(--ink); padding: 0.7rem 1.1rem; transition: all 0.2s;
+            overflow-wrap: anywhere;
+        }
+        .contact-links a:hover { background: var(--ink); color: var(--paper); }
+
+        /* Back page */
+        footer { padding: 2rem 0 2.5rem; }
+        footer .inner {
+            display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+            margin-top: 1.25rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--ink-2);
+        }
+        footer a { text-decoration: none; border-bottom: 1px solid var(--ink-2); }
+        footer a:hover { color: var(--orange); border-color: var(--orange); }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 960px) {
+            .masthead ol { gap: 1rem; }
+            .masthead ol a b { display: none; }
+            .row {
+                grid-template-columns: 130px 1fr;
+                grid-template-areas: "logo name" "desc desc" "acts acts";
+                row-gap: 0.85rem;
+            }
+            .row .logo { grid-area: logo; }
+            .row .name { grid-area: name; }
+            .row p { grid-area: desc; }
+            .row .actions { grid-area: acts; flex-direction: row; }
+        }
+        @media (max-width: 760px) {
+            body { font-size: 16px; }
+            .masthead ol { display: none; }
+            .cover-grid, .contents .wrap, .runhead, .body-grid, .feature, .contact-box { grid-template-columns: 1fr; }
+            .runhead { gap: 0.6rem; }
+            .body-grid > .side { display: none; }
+            .cover figure { max-width: 420px; }
+            .contents .wrap { gap: 1rem; }
+            .contents ol { columns: 1; }
+            .essays, .cols3, .services { grid-template-columns: 1fr; }
+            .essay, .essay + .essay { padding: 0; border-left: 0; }
+            .essay + .essay { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--ink); }
+            .essay p { text-align: left; }
+            .col, .col + .col { padding: 1.5rem 0; border-left: 0; }
+            .col + .col { border-top: 1px solid var(--ink); }
+            .service, .service:nth-child(even) { padding: 1.5rem 0; border-left: 0; }
+            .row .actions { flex-direction: column; }
+            .row .actions .btn, .feature .actions .btn { width: 100%; }
         }
     </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-    <div class="inner">
-        <a href="#" class="logo">Sidecar<span>&nbsp;&#9632;</span></a>
-        <ul>
-            <li><a href="#thesis">Thesis</a></li>
-            <li><a href="#brands">Brands</a></li>
-            <li><a href="#consulting">Consulting</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+<!-- MASTHEAD -->
+<header class="masthead">
+    <div class="wrap inner">
+        <a href="#" class="wordmark">Sidecar<i aria-hidden="true"></i></a>
+        <nav aria-label="Sections">
+            <ol>
+                <li><a href="#thesis"><b>01</b>Thesis</a></li>
+                <li><a href="#brands"><b>03</b>Brands</a></li>
+                <li><a href="#consulting"><b>06</b>Consulting</a></li>
+                <li><a href="#contact"><b>07</b>Contact</a></li>
+            </ol>
+        </nav>
     </div>
-</nav>
+</header>
 
-<!-- HERO -->
-<section class="hero">
-    <div class="hero-inner">
-        <div class="hero-content">
-            <div class="hero-eyebrow">Sidecar</div>
-            <h1>We build solutions<br>that <em>scale.</em></h1>
-            <p>Sidecar builds and acquires businesses that help small operators grow — with products and services designed to unlock revenue, retention, and operational leverage.</p>
-            <div class="hero-badges">
-                <div class="hero-badge">
-                    <span class="dot"></span>
-                    Active &amp; building
-                </div>
-                <div class="hero-badge">
-                    B2B2C &middot; SaaS &middot; Small Business
+<main>
+
+<!-- COVER -->
+<section class="cover">
+    <div class="wrap">
+        <div class="cover-grid">
+            <div>
+                <div class="kicker">Sidecar</div>
+                <h1>We build solutions<br>that <em>scale.</em></h1>
+                <p class="lede">Sidecar builds and acquires businesses that help small operators grow — with products and services designed to unlock revenue, retention, and operational leverage.</p>
+                <div class="cover-badges">
+                    <span class="cover-badge"><span class="dot"></span>Active &amp; building</span>
+                    <span class="cover-badge">B2B2C &middot; SaaS &middot; Small Business</span>
                 </div>
             </div>
+            <figure>
+                <div class="plate"><img src="sidecar.jpeg" alt="Sidecar"></div>
+                <figcaption><b>Fig. 1</b> Sidecar</figcaption>
+            </figure>
         </div>
-        <div class="hero-logo-mark">
-            <img src="sidecar.jpeg" alt="Sidecar">
+        <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    </div>
+</section>
+
+<!-- CONTENTS -->
+<section class="contents" aria-label="Contents">
+    <div class="wrap">
+        <h2>Contents</h2>
+        <ol>
+            <li><a href="#thesis"><span class="n">01</span><span class="t">The Thesis</span><span class="lead"></span><span class="p">&rarr;</span></a></li>
+            <li><a href="#pillars"><span class="n">02</span><span class="t">Three Pillars of Financial Health</span><span class="lead"></span><span class="p">&rarr;</span></a></li>
+            <li><a href="#brands"><span class="n">03</span><span class="t">Brands</span><span class="lead"></span><span class="p">&rarr;</span></a></li>
+            <li><a href="#products"><span class="n">04</span><span class="t">In-Flight Products</span><span class="lead"></span><span class="p">&rarr;</span></a></li>
+            <li><a href="#targets"><span class="n">05</span><span class="t">Unit Economics Targets</span><span class="lead"></span><span class="p">&rarr;</span></a></li>
+            <li><a href="#consulting"><span class="n">06</span><span class="t">Consulting</span><span class="lead"></span><span class="p">&rarr;</span></a></li>
+            <li><a href="#contact"><span class="n">07</span><span class="t">Contact</span><span class="lead"></span><span class="p">&rarr;</span></a></li>
+        </ol>
+    </div>
+</section>
+
+<!-- 01 THESIS -->
+<section class="section" id="thesis">
+    <div class="wrap">
+        <div class="runhead">
+            <div class="num">01</div>
+            <h2>The Thesis</h2>
+        </div>
+        <div class="body-grid">
+            <div class="side"></div>
+            <div class="essays">
+                <article class="essay">
+                    <div class="enum">01</div>
+                    <h3>The Transactional Trap</h3>
+                    <p>Small businesses chase growth at all costs — discounting through coupon sites, absorbing steep customer acquisition costs, and watching lifetime value shrink. Every new customer costs more and stays for less. The harder they push, the tighter the margin gets.</p>
+                </article>
+                <article class="essay">
+                    <div class="enum">02</div>
+                    <h3>Relationship Economics</h3>
+                    <p>The businesses that thrive don't just acquire customers — they habituate them. When a customer subscribes, pays upfront, and returns weekly, the economics flip. Acquisition cost amortizes, revenue becomes predictable, and the business can finally plan instead of react.</p>
+                </article>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- THESIS -->
-<section class="section-wrap" id="thesis">
-    <div class="section-rule"><h2>The Thesis</h2></div>
-    <div class="thesis-grid">
-        <div class="thesis-card">
-            <span class="thesis-num">01</span>
-            <h3>The Transactional Trap</h3>
-            <p>Small businesses chase growth at all costs — discounting through coupon sites, absorbing steep customer acquisition costs, and watching lifetime value shrink. Every new customer costs more and stays for less. The harder they push, the tighter the margin gets.</p>
+<!-- 02 PILLARS -->
+<section class="section tint" id="pillars">
+    <div class="wrap">
+        <div class="runhead">
+            <div class="num">02</div>
+            <h2>Three Pillars of Financial Health</h2>
         </div>
-        <div class="thesis-card">
-            <span class="thesis-num">02</span>
-            <h3>Relationship Economics</h3>
-            <p>The businesses that thrive don't just acquire customers — they habituate them. When a customer subscribes, pays upfront, and returns weekly, the economics flip. Acquisition cost amortizes, revenue becomes predictable, and the business can finally plan instead of react.</p>
+        <div class="cols3">
+            <div class="col">
+                <div class="kicker label">Pillar 01</div>
+                <h3>Cash Flow Stabilization</h3>
+                <p>Upfront subscription payments replace the feast-or-famine cycle of walk-in sales. Businesses know what's coming in each week before it arrives.</p>
+            </div>
+            <div class="col">
+                <div class="kicker label">Pillar 02</div>
+                <h3>Negative Churn</h3>
+                <p>Expansion revenue through upsells, cross-sells, and usage-based tiers means existing customers grow — not just stay. Revenue compounds even when acquisition pauses.</p>
+            </div>
+            <div class="col">
+                <div class="kicker label">Pillar 03</div>
+                <h3>Customer Habituation</h3>
+                <p>Subscription rhythms build routine. Customers who come weekly don't need to be re-sold — they've already decided. Retention stops being a metric and becomes the default.</p>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- THREE PILLARS -->
-<section class="section-wrap" id="pillars">
-    <div class="section-rule"><h2>Three Pillars of Financial Health</h2></div>
-    <div class="pillars-grid">
-        <div class="pillar">
-            <div class="pillar-num">Pillar 01</div>
-            <h3>Cash Flow Stabilization</h3>
-            <p>Upfront subscription payments replace the feast-or-famine cycle of walk-in sales. Businesses know what's coming in each week before it arrives.</p>
+<!-- 03 BRANDS -->
+<section class="section" id="brands">
+    <div class="wrap">
+        <div class="runhead">
+            <div class="num">03</div>
+            <h2>Brands</h2>
         </div>
-        <div class="pillar">
-            <div class="pillar-num">Pillar 02</div>
-            <h3>Negative Churn</h3>
-            <p>Expansion revenue through upsells, cross-sells, and usage-based tiers means existing customers grow — not just stay. Revenue compounds even when acquisition pauses.</p>
+
+        <!-- Housekey Feature -->
+        <div class="feature">
+            <figure>
+                <a class="plate" href="housekey.html"><img src="housekey.svg" alt="Housekey"></a>
+                <figcaption><b>Fig. 2</b> Housekey</figcaption>
+            </figure>
+            <div class="copy">
+                <span class="status active">Active</span>
+                <h3>Housekey</h3>
+                <p>Prepaid credit for neighborhood restaurants. Regulars pay $20 and get $25 to spend at the places they love, and the restaurant gets paid before they sit down. Owners pick the deal, guests buy it from a page or a QR code on the table, and staff scan to pay when they come back.</p>
+                <div class="highlights">
+                    <div class="cap kicker">Housekey</div>
+                    <dl>
+                        <div><dt>Vertical</dt><span class="lead" aria-hidden="true"></span><dd>Hospitality</dd></div>
+                        <div><dt>Model</dt><span class="lead" aria-hidden="true"></span><dd>B2B2C</dd></div>
+                        <div><dt>Fee per credit sold</dt><span class="lead" aria-hidden="true"></span><dd>10%</dd></div>
+                    </dl>
+                </div>
+                <div class="tags"><span>Prepaid Credit</span><span>Cash Flow</span><span>Small Business</span><span>Hospitality</span></div>
+                <div class="actions">
+                    <a class="btn solid" href="housekey.html">Learn more <span class="arrow">&rarr;</span></a>
+                    <a class="btn interest" href="mailto:mitchray1999@gmail.com?subject=Interested%20in%20Housekey&amp;body=Hi%20Mitch%2C%0A%0AI%27m%20interested%20in%20Housekey%20and%20would%20like%20to%20hear%20more.%0A%0A">I'm interested</a>
+                </div>
+            </div>
         </div>
-        <div class="pillar">
-            <div class="pillar-num">Pillar 03</div>
-            <h3>Customer Habituation</h3>
-            <p>Subscription rhythms build routine. Customers who come weekly don't need to be re-sold — they've already decided. Retention stops being a metric and becomes the default.</p>
+
+        <!-- 04 In-Flight Products -->
+        <div id="products">
+            <div class="subhead">
+                <h3><span class="n">04</span>In-Flight Products</h3>
+            </div>
+            <div class="schedule">
+                <div class="row">
+                    <a class="logo" href="bulkbought.html"><img src="bulkbought.svg" alt="Bulk Bought"></a>
+                    <div class="name"><span class="status building">Building</span><h4><a href="bulkbought.html">Bulk Bought</a></h4></div>
+                    <p>B2B GPO platform enabling independent restaurants to pool purchasing power for bulk distributor discounts — catalog ingestion, order pooling, and split invoicing.</p>
+                    <div class="actions">
+                        <a class="btn solid" href="bulkbought.html">View product <span class="arrow">&rarr;</span></a>
+                        <a class="btn interest" href="mailto:mitchray1999@gmail.com?subject=Interested%20in%20Bulk%20Bought&amp;body=Hi%20Mitch%2C%0A%0AI%27m%20interested%20in%20Bulk%20Bought%20and%20would%20like%20to%20hear%20more.%0A%0A">I'm interested</a>
+                    </div>
+                </div>
+                <div class="row">
+                    <a class="logo" href="drainageplanner.html"><img src="drainage%20planner.svg" alt="DrainagePlanner Pro"></a>
+                    <div class="name"><span class="status building">Building</span><h4><a href="drainageplanner.html">DrainagePlanner Pro</a></h4></div>
+                    <p>An integrated yard drainage planner that blends construction management, land surveying, and landscape design into a single opinionated toolset — with interactive maps, GPS elevation, and print-ready reports.</p>
+                    <div class="actions">
+                        <a class="btn solid" href="drainageplanner.html">View product <span class="arrow">&rarr;</span></a>
+                        <a class="btn interest" href="mailto:mitchray1999@gmail.com?subject=Interested%20in%20DrainagePlanner%20Pro&amp;body=Hi%20Mitch%2C%0A%0AI%27m%20interested%20in%20DrainagePlanner%20Pro%20and%20would%20like%20to%20hear%20more.%0A%0A">I'm interested</a>
+                    </div>
+                </div>
+                <div class="row">
+                    <a class="logo" href="churnpilot.html"><img src="churn%20pilot.svg" alt="ChurnPilot"></a>
+                    <div class="name"><span class="status building">Building</span><h4><a href="churnpilot.html">ChurnPilot</a></h4></div>
+                    <p>An offer scanner that surfaces high-value bank and credit card offers, estimates profit-per-action, and pairs a live news feed with an extensible affiliate-ready engine.</p>
+                    <div class="actions">
+                        <a class="btn solid" href="churnpilot.html">View product <span class="arrow">&rarr;</span></a>
+                        <a class="btn interest" href="mailto:mitchray1999@gmail.com?subject=Interested%20in%20ChurnPilot&amp;body=Hi%20Mitch%2C%0A%0AI%27m%20interested%20in%20ChurnPilot%20and%20would%20like%20to%20hear%20more.%0A%0A">I'm interested</a>
+                    </div>
+                </div>
+                <div class="row">
+                    <a class="logo" href="contextforge.html"><img src="context%20forge.svg" alt="ContextForge"></a>
+                    <div class="name"><span class="status building">Building</span><h4><a href="contextforge.html">ContextForge</a></h4></div>
+                    <p>A micro-SaaS that transforms URLs, raw text, and GitHub files into token-efficient Markdown context packs for LLMs — secure by default with per-user Row Level Security.</p>
+                    <div class="actions">
+                        <a class="btn solid" href="contextforge.html">View product <span class="arrow">&rarr;</span></a>
+                        <a class="btn interest" href="mailto:mitchray1999@gmail.com?subject=Interested%20in%20ContextForge&amp;body=Hi%20Mitch%2C%0A%0AI%27m%20interested%20in%20ContextForge%20and%20would%20like%20to%20hear%20more.%0A%0A">I'm interested</a>
+                    </div>
+                </div>
+                <div class="row">
+                    <a class="logo" href="weatherly.html"><img src="weatherly.svg" alt="Weatherly"></a>
+                    <div class="name"><span class="status building">Building</span><h4><a href="weatherly.html">Weatherly</a></h4></div>
+                    <p>A unified environmental intelligence platform combining weather forecasting, climate projections, disaster monitoring, risk scoring, and professional reporting — zero-backend, powered entirely by free APIs.</p>
+                    <div class="actions">
+                        <a class="btn solid" href="weatherly.html">View product <span class="arrow">&rarr;</span></a>
+                        <a class="btn interest" href="mailto:mitchray1999@gmail.com?subject=Interested%20in%20Weatherly&amp;body=Hi%20Mitch%2C%0A%0AI%27m%20interested%20in%20Weatherly%20and%20would%20like%20to%20hear%20more.%0A%0A">I'm interested</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- BRANDS -->
-<section class="section-wrap" id="brands">
-    <div class="section-rule"><h2>Brands</h2></div>
-
-    <!-- Housekey Feature -->
-    <div class="brand-feature">
-        <a class="brand-visual light" href="housekey.html">
-            <img src="housekey.svg" alt="Housekey">
-        </a>
-        <div class="brand-copy">
-            <div class="v-status"><span class="v-dot"></span> Active</div>
-            <h3>Housekey</h3>
-            <p>Prepaid credit for neighborhood restaurants. Regulars pay $20 and get $25 to spend at the places they love, and the restaurant gets paid before they sit down. Owners pick the deal, guests buy it from a page or a QR code on the table, and staff scan to pay when they come back.</p>
-            <div class="brand-stat">
-                <div class="stat-item">
-                    <div class="stat-val">Hospitality</div>
-                    <div class="stat-lbl">Vertical</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-val">B2B2C</div>
-                    <div class="stat-lbl">Model</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-val">10%</div>
-                    <div class="stat-lbl">Fee per credit sold</div>
-                </div>
-            </div>
-            <div class="brand-tags">
-                <span class="v-tag">Prepaid Credit</span>
-                <span class="v-tag">Cash Flow</span>
-                <span class="v-tag">Small Business</span>
-                <span class="v-tag">Hospitality</span>
-            </div>
-            <a class="brand-link" href="housekey.html">Learn more <span class="arrow">&rarr;</span></a>
+<!-- 05 UNIT ECONOMICS TARGETS -->
+<section class="section tint" id="targets">
+    <div class="wrap">
+        <div class="runhead">
+            <div class="num">05</div>
+            <h2>Unit Economics Targets</h2>
         </div>
-    </div>
-
-    <!-- In-Flight Products -->
-    <div style="margin-top:3rem;">
-        <div class="section-rule"><h2>In-Flight Products</h2></div>
-        <div class="product-grid">
-            <a class="product-card" href="bulkbought.html">
-                <div class="product-logo">
-                    <img src="bulkbought.svg" alt="Bulk Bought">
-                </div>
-                <div class="p-status building"><span class="v-dot"></span> Building</div>
-                <h4>Bulk Bought</h4>
-                <p>B2B GPO platform enabling independent restaurants to pool purchasing power for bulk distributor discounts — catalog ingestion, order pooling, and split invoicing.</p>
-                <span class="product-link">View product <span class="arrow">&rarr;</span></span>
-            </a>
-            <a class="product-card" href="drainageplanner.html">
-                <div class="product-logo">
-                    <img src="drainage%20planner.svg" alt="DrainagePlanner Pro">
-                </div>
-                <div class="p-status building"><span class="v-dot"></span> Building</div>
-                <h4>DrainagePlanner Pro</h4>
-                <p>An integrated yard drainage planner that blends construction management, land surveying, and landscape design into a single opinionated toolset — with interactive maps, GPS elevation, and print-ready reports.</p>
-                <span class="product-link">View product <span class="arrow">&rarr;</span></span>
-            </a>
-            <a class="product-card" href="churnpilot.html">
-                <div class="product-logo">
-                    <img src="churn%20pilot.svg" alt="ChurnPilot">
-                </div>
-                <div class="p-status building"><span class="v-dot"></span> Building</div>
-                <h4>ChurnPilot</h4>
-                <p>An offer scanner that surfaces high-value bank and credit card offers, estimates profit-per-action, and pairs a live news feed with an extensible affiliate-ready engine.</p>
-                <span class="product-link">View product <span class="arrow">&rarr;</span></span>
-            </a>
-            <a class="product-card" href="contextforge.html">
-                <div class="product-logo">
-                    <img src="context%20forge.svg" alt="ContextForge">
-                </div>
-                <div class="p-status building"><span class="v-dot"></span> Building</div>
-                <h4>ContextForge</h4>
-                <p>A micro-SaaS that transforms URLs, raw text, and GitHub files into token-efficient Markdown context packs for LLMs — secure by default with per-user Row Level Security.</p>
-                <span class="product-link">View product <span class="arrow">&rarr;</span></span>
-            </a>
-            <a class="product-card" href="weatherly.html">
-                <div class="product-logo">
-                    <img src="weatherly.svg" alt="Weatherly">
-                </div>
-                <div class="p-status building"><span class="v-dot"></span> Building</div>
-                <h4>Weatherly</h4>
-                <p>A unified environmental intelligence platform combining weather forecasting, climate projections, disaster monitoring, risk scoring, and professional reporting — zero-backend, powered entirely by free APIs.</p>
-                <span class="product-link">View product <span class="arrow">&rarr;</span></span>
-            </a>
-        </div>
-    </div>
-
-    <!-- Benchmarks -->
-    <div style="margin-top:3rem;">
-        <div class="section-rule"><h2>Unit Economics Targets</h2></div>
-        <div class="pillars-grid">
-            <div class="pillar">
-                <div class="pillar-num">Target</div>
+        <div class="cols3">
+            <div class="col fig">
+                <div class="kicker label">Target</div>
                 <h3>3:1 LTV:CAC</h3>
+                <div class="chart" aria-hidden="true">
+                    <svg viewBox="0 0 300 64">
+                        <text x="0" y="18">LTV</text>
+                        <rect x="40" y="5" width="240" height="18" fill="#1d3557"/>
+                        <line x1="120" y1="5" x2="120" y2="23" stroke="#ebe3d3" stroke-width="2"/>
+                        <line x1="200" y1="5" x2="200" y2="23" stroke="#ebe3d3" stroke-width="2"/>
+                        <text x="0" y="52">CAC</text>
+                        <rect x="40" y="39" width="80" height="18" fill="#c94b18"/>
+                    </svg>
+                </div>
                 <p>Healthy ratio ensuring customer lifetime value meaningfully exceeds acquisition cost — the foundation of sustainable growth.</p>
             </div>
-            <div class="pillar">
-                <div class="pillar-num">Target</div>
+            <div class="col fig">
+                <div class="kicker label">Target</div>
                 <h3>&lt; 12-Month Payback</h3>
+                <div class="chart" aria-hidden="true">
+                    <svg viewBox="0 0 300 64">
+                        <g fill="#1d3557">
+                            <rect x="0" y="6" width="20" height="30"/><rect x="25" y="6" width="20" height="30"/>
+                            <rect x="50" y="6" width="20" height="30"/><rect x="75" y="6" width="20" height="30"/>
+                            <rect x="100" y="6" width="20" height="30"/><rect x="125" y="6" width="20" height="30"/>
+                            <rect x="150" y="6" width="20" height="30"/><rect x="175" y="6" width="20" height="30"/>
+                            <rect x="200" y="6" width="20" height="30"/><rect x="225" y="6" width="20" height="30"/>
+                            <rect x="250" y="6" width="20" height="30"/><rect x="275" y="6" width="20" height="30"/>
+                        </g>
+                        <rect x="294" y="0" width="4" height="44" fill="#c94b18"/>
+                        <text x="0" y="58">1</text>
+                        <text x="276" y="58">12</text>
+                    </svg>
+                </div>
                 <p>Sub-12-month CAC payback period — cash flow positive on each customer within the first year, not the third.</p>
             </div>
-            <div class="pillar">
-                <div class="pillar-num">Target</div>
+            <div class="col fig">
+                <div class="kicker label">Target</div>
                 <h3>Retention-Driven Valuation</h3>
+                <div class="chart" aria-hidden="true">
+                    <svg viewBox="0 0 300 64">
+                        <rect x="0" y="42" width="44" height="16" fill="#d6a021"/>
+                        <rect x="52" y="31" width="44" height="27" fill="#c94b18"/>
+                        <rect x="104" y="18" width="44" height="40" fill="#6e3b1e"/>
+                        <rect x="156" y="4" width="44" height="54" fill="#1d3557"/>
+                        <line x1="0" y1="59" x2="300" y2="59" stroke="#1c1a17" stroke-width="1.5"/>
+                    </svg>
+                </div>
                 <p>Strong retention multiples drive enterprise valuation. Retention is not just an operating metric — it's the valuation multiplier.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- CONSULTING -->
-<section class="section-wrap" id="consulting">
-    <div class="section-rule"><h2>Consulting</h2></div>
-    <p style="color:var(--text-dim);font-size:0.95rem;line-height:1.7;max-width:640px;margin-bottom:2rem;">I help small businesses and early-stage companies design subscription models, build financial dashboards, and architect the systems that make recurring revenue actually work.</p>
-    <div class="consult-grid">
-        <div class="consult-card">
-            <div class="consult-icon">&#9670;</div>
-            <h4>Subscription Strategy</h4>
-            <p>Design pricing, tiers, and retention mechanics for businesses moving from transactional to recurring revenue models.</p>
-            <a href="mailto:mitchray1999@gmail.com?subject=Consulting%20%E2%80%94%20Subscription%20Strategy" class="consult-link">Start a conversation <span class="arrow">&rarr;</span></a>
+<!-- 06 CONSULTING -->
+<section class="section" id="consulting">
+    <div class="wrap">
+        <div class="runhead">
+            <div class="num">06</div>
+            <h2>Consulting</h2>
         </div>
-        <div class="consult-card">
-            <div class="consult-icon">&#9670;</div>
-            <h4>Financial Modeling</h4>
-            <p>Build LTV:CAC tracking, payback analysis, and treasury dashboards that give you real-time visibility into unit economics.</p>
-            <a href="mailto:mitchray1999@gmail.com?subject=Consulting%20%E2%80%94%20Financial%20Modeling" class="consult-link">Start a conversation <span class="arrow">&rarr;</span></a>
-        </div>
-        <div class="consult-card">
-            <div class="consult-icon">&#9670;</div>
-            <h4>Data &amp; AI Architecture</h4>
-            <p>End-to-end systems — pipelines, models, retrieval layers, and the interfaces that make governed data actually useful.</p>
-            <a href="mailto:mitchray1999@gmail.com?subject=Consulting%20%E2%80%94%20Data%20%26%20AI" class="consult-link">Start a conversation <span class="arrow">&rarr;</span></a>
-        </div>
-        <div class="consult-card">
-            <div class="consult-icon">&#9670;</div>
-            <h4>B2B2C Partnerships</h4>
-            <p>Structure partnerships where Sidecar's platform powers your customer retention — white-label or co-branded.</p>
-            <a href="mailto:mitchray1999@gmail.com?subject=Consulting%20%E2%80%94%20B2B2C%20Partnership" class="consult-link">Start a conversation <span class="arrow">&rarr;</span></a>
+        <div class="body-grid">
+            <div class="side"></div>
+            <div>
+                <p class="lead-para">I help small businesses and early-stage companies design subscription models, build financial dashboards, and architect the systems that make recurring revenue actually work.</p>
+                <div class="services">
+                    <div class="service">
+                        <div class="mark" aria-hidden="true">&#9670;</div>
+                        <h4>Subscription Strategy</h4>
+                        <p>Design pricing, tiers, and retention mechanics for businesses moving from transactional to recurring revenue models.</p>
+                        <a href="mailto:mitchray1999@gmail.com?subject=Consulting%20%E2%80%94%20Subscription%20Strategy">Start a conversation <span class="arrow">&rarr;</span></a>
+                    </div>
+                    <div class="service">
+                        <div class="mark" aria-hidden="true">&#9670;</div>
+                        <h4>Financial Modeling</h4>
+                        <p>Build LTV:CAC tracking, payback analysis, and treasury dashboards that give you real-time visibility into unit economics.</p>
+                        <a href="mailto:mitchray1999@gmail.com?subject=Consulting%20%E2%80%94%20Financial%20Modeling">Start a conversation <span class="arrow">&rarr;</span></a>
+                    </div>
+                    <div class="service">
+                        <div class="mark" aria-hidden="true">&#9670;</div>
+                        <h4>Data &amp; AI Architecture</h4>
+                        <p>End-to-end systems — pipelines, models, retrieval layers, and the interfaces that make governed data actually useful.</p>
+                        <a href="mailto:mitchray1999@gmail.com?subject=Consulting%20%E2%80%94%20Data%20%26%20AI">Start a conversation <span class="arrow">&rarr;</span></a>
+                    </div>
+                    <div class="service">
+                        <div class="mark" aria-hidden="true">&#9670;</div>
+                        <h4>B2B2C Partnerships</h4>
+                        <p>Structure partnerships where Sidecar's platform powers your customer retention — white-label or co-branded.</p>
+                        <a href="mailto:mitchray1999@gmail.com?subject=Consulting%20%E2%80%94%20B2B2C%20Partnership">Start a conversation <span class="arrow">&rarr;</span></a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- CONTACT -->
-<section class="contact-strip" id="contact">
-    <div class="section-rule" style="text-align:left;"><h2>Contact</h2></div>
-    <div class="contact-card">
-        <p class="cta-line">Interested in working with Sidecar?</p>
-        <div class="contact-links">
-            <a href="mailto:mitchray1999@gmail.com" class="contact-link">mitchray1999@gmail.com</a>
-            <a href="https://www.linkedin.com/in/mitchell-ray-41baa2330" class="contact-link" target="_blank" rel="noopener">LinkedIn</a>
+<!-- 07 CONTACT -->
+<section class="section" id="contact">
+    <div class="wrap">
+        <div class="runhead">
+            <div class="num">07</div>
+            <h2>Contact</h2>
+        </div>
+        <div class="contact-box">
+            <p class="cta-line">Interested in working with Sidecar?</p>
+            <div class="contact-links">
+                <a href="mailto:mitchray1999@gmail.com">mitchray1999@gmail.com</a>
+                <a href="https://www.linkedin.com/in/mitchell-ray-41baa2330" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
         </div>
     </div>
 </section>
+
+</main>
 
 <footer>
-    <span>&copy; Sidecar. All rights reserved.</span>
-    <a href="https://mitchellray-gh.github.io">Portfolio &rarr;</a>
+    <div class="wrap">
+        <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="inner">
+            <span>&copy; Sidecar. All rights reserved.</span>
+            <a href="https://mitchellray-gh.github.io">Portfolio &rarr;</a>
+        </div>
+    </div>
 </footer>
 
 </body>
