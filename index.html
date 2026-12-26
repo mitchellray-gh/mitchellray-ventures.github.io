@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sidecar — Subscription Products for Small Business</title>
+    <title>Sidecar — Products and Services for Small Operators</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300..800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -267,6 +267,30 @@
         footer a { color: #f6f1e6; text-decoration: none; border-bottom: 1px solid currentColor; }
         footer a:hover { color: var(--red-soft); }
 
+
+        /* Portfolio at a glance */
+        table.glance { width: 100%; border-collapse: collapse; font-family: var(--helv); font-size: 0.92rem; }
+        table.glance caption { text-align: left; font-weight: 700; font-size: 1rem; padding-bottom: 0.5rem; }
+        table.glance thead th { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); text-align: left; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 0.45rem 1rem 0.45rem 0; }
+        table.glance tbody th, table.glance td { text-align: left; vertical-align: top; padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--hair); }
+        table.glance tbody th { font-weight: 700; white-space: nowrap; }
+        table.glance tbody th a { text-decoration: none; border-bottom: 1px solid var(--hair); }
+        table.glance tbody th a:hover { border-color: var(--red); color: var(--red); }
+        table.glance td:nth-child(2) { font-family: var(--text); font-size: 1.02rem; line-height: 1.4; color: var(--ink-2); }
+        table.glance td:nth-child(3) { color: var(--ink-2); white-space: nowrap; }
+        table.glance td:last-child { padding-right: 0; white-space: nowrap; }
+        table.glance tbody tr:last-child th, table.glance tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
+        @media (max-width: 760px) {
+            table.glance thead { display: none; }
+            table.glance tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--hair); }
+            table.glance tbody th, table.glance td { border: 0; padding: 0; }
+            table.glance td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+            table.glance td:nth-child(3) { grid-column: 1; grid-row: 3; font-size: 0.8rem; color: var(--ink-3); }
+            table.glance td:last-child { grid-column: 2; grid-row: 1; }
+            table.glance tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+            table.glance tbody tr:last-child th, table.glance tbody tr:last-child td { border: 0; }
+        }
+
         /* ---------- RESPONSIVE ---------- */
         @media (max-width: 900px) {
             .masthead ol { gap: 1rem; }
@@ -301,10 +325,10 @@
         <a href="#" class="lockup">sidecar</a>
         <nav aria-label="Sections">
             <ol>
-                <li><a href="#thesis"><b>01</b>Thesis</a></li>
-                <li><a href="#brands"><b>03</b>Brands</a></li>
-                <li><a href="#consulting"><b>06</b>Consulting</a></li>
-                <li><a href="#contact"><b>07</b>Contact</a></li>
+                <li><a href="#overview"><b>01</b>Overview</a></li>
+                <li><a href="#brands"><b>02</b>Brands</a></li>
+                <li><a href="#consulting"><b>05</b>Consulting</a></li>
+                <li><a href="#contact"><b>06</b>Contact</a></li>
             </ol>
         </nav>
     </div>
@@ -327,7 +351,7 @@
             <div>
                 <div class="kicker">Sidecar</div>
                 <h1>We build solutions<br>that <em>scale.</em></h1>
-                <p class="lede">Sidecar builds and acquires businesses that help small operators grow — with products and services designed to unlock revenue, retention, and operational leverage.</p>
+                <p class="lede">Sidecar builds and acquires businesses that help small operators grow. Right now that means one live product, five more in progress, and consulting work.</p>
                 <div class="cover-badges">
                     <span><span class="dot"></span>Active &amp; building</span>
                     <span>B2B2C &middot; SaaS &middot; Small Business</span>
@@ -343,74 +367,51 @@
     <div class="wrap">
         <h2>Contents</h2>
         <ol>
-            <li><a href="#thesis"><span class="n">01</span><span class="t">The Thesis</span><span class="pg">2</span></a></li>
-            <li><a href="#pillars"><span class="n">02</span><span class="t">Three Pillars of Financial Health</span><span class="pg">4</span></a></li>
-            <li><a href="#brands"><span class="n">03</span><span class="t">Brands</span><span class="pg">6</span></a></li>
-            <li><a href="#products"><span class="n">04</span><span class="t">In-Flight Products</span><span class="pg">8</span></a></li>
-            <li><a href="#targets"><span class="n">05</span><span class="t">Unit Economics Targets</span><span class="pg">10</span></a></li>
-            <li><a href="#consulting"><span class="n">06</span><span class="t">Consulting</span><span class="pg">12</span></a></li>
-            <li><a href="#contact"><span class="n">07</span><span class="t">Contact</span><span class="pg">14</span></a></li>
+            <li><a href="#overview"><span class="n">01</span><span class="t">Overview</span><span class="pg">2</span></a></li>
+            <li><a href="#brands"><span class="n">02</span><span class="t">Brands</span><span class="pg">4</span></a></li>
+            <li><a href="#products"><span class="n">03</span><span class="t">In-Flight Products</span><span class="pg">6</span></a></li>
+            <li><a href="#targets"><span class="n">04</span><span class="t">Unit Economics Targets</span><span class="pg">8</span></a></li>
+            <li><a href="#consulting"><span class="n">05</span><span class="t">Consulting</span><span class="pg">10</span></a></li>
+            <li><a href="#contact"><span class="n">06</span><span class="t">Contact</span><span class="pg">12</span></a></li>
         </ol>
     </div>
 </section>
 
-<!-- 01 THESIS -->
-<section class="section" id="thesis">
+<!-- 01 OVERVIEW -->
+<section class="section" id="overview">
     <div class="wrap">
-        <div class="folio"><span><b>sidecar</b> &nbsp;The Thesis</span><span>2</span></div>
+        <div class="folio"><span><b>sidecar</b> &nbsp;Overview</span><span>2</span></div>
         <div class="grid">
-            <div class="sec-head"><span class="n">01</span><h2>The Thesis</h2></div>
-            <div class="letter">
-                <article>
-                    <h3><span class="label">01</span>The Transactional Trap</h3>
-                    <p>Small businesses chase growth at all costs — discounting through coupon sites, absorbing steep customer acquisition costs, and watching lifetime value shrink. Every new customer costs more and stays for less. The harder they push, the tighter the margin gets.</p>
-                </article>
-                <article>
-                    <h3><span class="label">02</span>Relationship Economics</h3>
-                    <p>The businesses that thrive don't just acquire customers — they habituate them. When a customer subscribes, pays upfront, and returns weekly, the economics flip. Acquisition cost amortizes, revenue becomes predictable, and the business can finally plan instead of react.</p>
-                </article>
+            <div class="sec-head"><span class="n">01</span><h2>Overview</h2></div>
+            <div>
+                <p class="lead-para">Sidecar is a small group of projects. Each one takes on a single, practical problem for a specific kind of customer: restaurant owners, homeowners and contractors, people chasing bank bonuses, people building with AI, and anyone who needs to keep an eye on the weather. One is live. The rest are being built. Here is where each one stands.</p>
+                <table class="glance">
+                    <caption>The portfolio at a glance</caption>
+                    <thead>
+                        <tr><th scope="col">Project</th><th scope="col">What it does</th><th scope="col">Area</th><th scope="col">Stage</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row"><a href="housekey.html">Housekey</a></th><td>Restaurants sell prepaid credit to their regulars and get paid before the meal.</td><td>Hospitality</td><td><span class="status active">Live</span></td></tr>
+                        <tr><th scope="row"><a href="bulkbought.html">Bulk Bought</a></th><td>Independent restaurants pool their orders to get bulk prices from distributors.</td><td>Hospitality</td><td><span class="status building">Building</span></td></tr>
+                        <tr><th scope="row"><a href="drainageplanner.html">DrainagePlanner Pro</a></th><td>Turns a yard survey into a drainage plan, a material list and install steps.</td><td>Land &amp; Water</td><td><span class="status building">Building</span></td></tr>
+                        <tr><th scope="row"><a href="churnpilot.html">ChurnPilot</a></th><td>Finds bank and credit card sign-up offers and estimates what each one is worth.</td><td>Fintech</td><td><span class="status building">Prototype</span></td></tr>
+                        <tr><th scope="row"><a href="contextforge.html">ContextForge</a></th><td>Turns web pages, text and GitHub files into clean, compact context for AI models.</td><td>AI Tooling</td><td><span class="status building">Building</span></td></tr>
+                        <tr><th scope="row"><a href="weatherly.html">Weatherly</a></th><td>Weather, climate, disaster and risk data in one free app.</td><td>Climate &amp; Risk</td><td><span class="status building">Building</span></td></tr>
+                        <tr><th scope="row"><a href="#consulting">Consulting</a></th><td>Data, AI and financial work for small businesses and early-stage companies.</td><td>Data &amp; AI</td><td><span class="status active">Open</span></td></tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
 </section>
 
-<!-- 02 PILLARS -->
-<section class="section tint" id="pillars">
-    <div class="wrap">
-        <div class="folio"><span><b>sidecar</b> &nbsp;Three Pillars of Financial Health</span><span>4</span></div>
-        <div class="grid">
-            <div class="sec-head"><span class="n">02</span><h2>Three Pillars of Financial Health</h2></div>
-            <div class="cols3">
-                <div class="col">
-                    <div class="big" aria-hidden="true">1</div>
-                    <span class="label">Pillar 01</span>
-                    <h3>Cash Flow Stabilization</h3>
-                    <p>Upfront subscription payments replace the feast-or-famine cycle of walk-in sales. Businesses know what's coming in each week before it arrives.</p>
-                </div>
-                <div class="col">
-                    <div class="big" aria-hidden="true">2</div>
-                    <span class="label">Pillar 02</span>
-                    <h3>Negative Churn</h3>
-                    <p>Expansion revenue through upsells, cross-sells, and usage-based tiers means existing customers grow — not just stay. Revenue compounds even when acquisition pauses.</p>
-                </div>
-                <div class="col">
-                    <div class="big" aria-hidden="true">3</div>
-                    <span class="label">Pillar 03</span>
-                    <h3>Customer Habituation</h3>
-                    <p>Subscription rhythms build routine. Customers who come weekly don't need to be re-sold — they've already decided. Retention stops being a metric and becomes the default.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- 03 BRANDS: colour plate divider -->
+<!-- 02 BRANDS: colour plate divider -->
 <section class="plate-band" id="brands">
     <div class="wrap folio-wrap">
-        <div class="folio"><span><b>sidecar</b> &nbsp;Brands</span><span>6</span></div>
+        <div class="folio"><span><b>sidecar</b> &nbsp;Brands</span><span>4</span></div>
     </div>
     <div class="wrap title">
-        <div class="n">03</div>
+        <div class="n">02</div>
         <h2>Brands</h2>
     </div>
 </section>
@@ -443,9 +444,9 @@
             </div>
         </div>
 
-        <!-- 04 In-Flight Products -->
+        <!-- 03 In-Flight Products -->
         <div class="subhead" id="products">
-            <h3><span class="n">04</span>In-Flight Products</h3>
+            <h3><span class="n">03</span>In-Flight Products</h3>
             <div class="schedule">
                 <div class="sched-head label" aria-hidden="true"><span></span><span>Product</span></div>
                 <div class="row">
@@ -508,12 +509,12 @@
     </div>
 </section>
 
-<!-- 05 UNIT ECONOMICS TARGETS -->
+<!-- 04 UNIT ECONOMICS TARGETS -->
 <section class="section tint" id="targets">
     <div class="wrap">
-        <div class="folio"><span><b>sidecar</b> &nbsp;Unit Economics Targets</span><span>10</span></div>
+        <div class="folio"><span><b>sidecar</b> &nbsp;Unit Economics Targets</span><span>8</span></div>
         <div class="grid">
-            <div class="sec-head"><span class="n">05</span><h2>Unit Economics Targets</h2></div>
+            <div class="sec-head"><span class="n">04</span><h2>Unit Economics Targets</h2></div>
             <div class="figs">
                 <div class="fig">
                     <span class="label">Target</span>
@@ -571,20 +572,20 @@
     </div>
 </section>
 
-<!-- 06 CONSULTING -->
+<!-- 05 CONSULTING -->
 <section class="section" id="consulting">
     <div class="wrap">
-        <div class="folio"><span><b>sidecar</b> &nbsp;Consulting</span><span>12</span></div>
+        <div class="folio"><span><b>sidecar</b> &nbsp;Consulting</span><span>10</span></div>
         <div class="grid">
-            <div class="sec-head"><span class="n">06</span><h2>Consulting</h2></div>
+            <div class="sec-head"><span class="n">05</span><h2>Consulting</h2></div>
             <div>
-                <p class="lead-para">I help small businesses and early-stage companies design subscription models, build financial dashboards, and architect the systems that make recurring revenue actually work.</p>
+                <p class="lead-para">Alongside the products, I take on consulting work for small businesses and early-stage companies: data and AI systems, financial models and dashboards, pricing, and partnerships.</p>
                 <div class="services">
                     <div class="service">
                         <div class="mark" aria-hidden="true">&#9632;</div>
-                        <h4>Subscription Strategy</h4>
-                        <p>Design pricing, tiers, and retention mechanics for businesses moving from transactional to recurring revenue models.</p>
-                        <a href="mailto:mitchray1999@gmail.com?subject=Consulting%20%E2%80%94%20Subscription%20Strategy">Start a conversation <span class="arrow">&rarr;</span></a>
+                        <h4>Data &amp; AI Architecture</h4>
+                        <p>End-to-end systems — pipelines, models, retrieval layers, and the interfaces that make governed data actually useful.</p>
+                        <a href="mailto:mitchray1999@gmail.com?subject=Consulting%20%E2%80%94%20Data%20%26%20AI">Start a conversation <span class="arrow">&rarr;</span></a>
                     </div>
                     <div class="service">
                         <div class="mark" aria-hidden="true">&#9632;</div>
@@ -594,9 +595,9 @@
                     </div>
                     <div class="service">
                         <div class="mark" aria-hidden="true">&#9632;</div>
-                        <h4>Data &amp; AI Architecture</h4>
-                        <p>End-to-end systems — pipelines, models, retrieval layers, and the interfaces that make governed data actually useful.</p>
-                        <a href="mailto:mitchray1999@gmail.com?subject=Consulting%20%E2%80%94%20Data%20%26%20AI">Start a conversation <span class="arrow">&rarr;</span></a>
+                        <h4>Subscription Strategy</h4>
+                        <p>Design pricing, tiers, and retention mechanics for businesses moving from transactional to recurring revenue models.</p>
+                        <a href="mailto:mitchray1999@gmail.com?subject=Consulting%20%E2%80%94%20Subscription%20Strategy">Start a conversation <span class="arrow">&rarr;</span></a>
                     </div>
                     <div class="service">
                         <div class="mark" aria-hidden="true">&#9632;</div>
@@ -610,12 +611,12 @@
     </div>
 </section>
 
-<!-- 07 CONTACT -->
+<!-- 06 CONTACT -->
 <section class="section" id="contact">
     <div class="wrap">
-        <div class="folio"><span><b>sidecar</b> &nbsp;Contact</span><span>14</span></div>
+        <div class="folio"><span><b>sidecar</b> &nbsp;Contact</span><span>12</span></div>
         <div class="grid">
-            <div class="sec-head"><span class="n">07</span><h2>Contact</h2></div>
+            <div class="sec-head"><span class="n">06</span><h2>Contact</h2></div>
             <div class="contact-box">
                 <p class="cta-line">Interested in working with Sidecar?</p>
                 <div class="contact-links">
